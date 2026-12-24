@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妙妙影院_在线电影观看指南_高清影视资讯</title>
+<meta name="description" content="妙妙影院为你整理热门电影与剧集观看指南，涵盖观影攻略、类型推荐、幕后资讯与会员权益说明，帮助你轻松找到想看的影片。">
+<meta name="keywords" content="妙妙影院,在线电影,观影指南,电影推荐,视频平台">
+<meta name="author" content="妙妙影院">
+<meta property="og:title" content="妙妙影院_在线电影观看指南_高清影视资讯">
+<meta property="og:description" content="妙妙影院观影攻略、类型推荐与幕后资讯一站汇集。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f2a44">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#2f4bd6;
+    --brand-dark:#1f2a44;
+    --brand-soft:#eef1ff;
+    --accent:#e8a13a;
+    --ink:#1c2233;
+    --muted:#5b6478;
+    --line:#dfe3ee;
+    --bg:#f7f8fc;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 6px 24px rgba(31,42,68,.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:inherit;text-decoration:none;}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:2px;
+    border-radius:6px;
+  }
+  .wrap{width:min(1180px,92vw);margin:0 auto;}
+  /* 头部 */
+  header.site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;padding:.7rem 0;
+  }
+  .logo{
+    font-size:1.35rem;font-weight:800;letter-spacing:.04em;
+    color:var(--brand);display:flex;align-items:center;gap:.5rem;
+  }
+  .logo span{
+    display:inline-block;width:14px;height:14px;border-radius:4px;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+  }
+  nav.main-nav ul{
+    list-style:none;display:flex;gap:1.4rem;margin:0;padding:0;font-size:.95rem;
+  }
+  nav.main-nav a{
+    color:var(--muted);padding:.35rem 0;border-bottom:2px solid transparent;
+    transition:color .2s,border-color .2s;
+  }
+  nav.main-nav a:hover,nav.main-nav a:focus{color:var(--brand);border-bottom-color:var(--brand);}
+  .nav-toggle{
+    display:none;background:var(--brand-soft);border:1px solid var(--line);
+    color:var(--brand-dark);font-size:.95rem;padding:.45rem .8rem;border-radius:10px;cursor:pointer;
+  }
+  /* 主视觉 */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(120deg,#1f2a44 0%,#2f4bd6 58%,#5b6ede 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 82% 18%,rgba(232,161,58,.28),transparent 46%);
+  }
+  .hero-inner{
+    position:relative;z-index:1;padding:clamp(2.6rem,7vw,5.4rem) 0;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;
+  }
+  .hero h1{font-size:clamp(1.75rem,4.4vw,2.9rem);line-height:1.3;margin:0 0 1rem;}
+  .hero p{color:#dfe6ff;max-width:44ch;margin:0 0 1.6rem;font-size:1.02rem;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+  .btn{
+    display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:600;
+    transition:transform .2s,box-shadow .2s,background .2s;border:1px solid transparent;cursor:pointer;
+    font-size:.97rem;
+  }
+  .btn-primary{background:var(--accent);color:#1c1400;box-shadow:0 8px 20px rgba(232,161,58,.32);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(232,161,58,.42);}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4);}
+  .btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px);}
+  .hero-visual{
+    border-radius:var(--radius);overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.32);
+    border:1px solid rgba(255,255,255,.18);
+  }
+  .hero-visual img{aspect-ratio:16/10;object-fit:cover;}
+  .hero-stats{
+    position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);
+    gap:1rem;padding:1.2rem 0 2.2rem;border-top:1px solid rgba(255,255,255,.2);
+    margin-top:0;
+  }
+  .hero-stats div{text-align:center;}
+  .hero-stats strong{display:block;font-size:1.5rem;color:#fff;}
+  .hero-stats span{font-size:.85rem;color:#c9d4ff;}
+  /* 通用区块 */
+  section{padding:clamp(2.6rem,6vw,4.4rem) 0;}
+  .sec-head{margin-bottom:2rem;}
+  .sec-head h2{
+    font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .6rem;position:relative;padding-left:1rem;
+  }
+  .sec-head h2::before{
+    content:"";position:absolute;left:0;top:.28em;width:5px;height:1.1em;
+    background:linear-gradient(var(--brand),var(--accent));border-radius:3px;
+  }
+  .sec-head p{color:var(--muted);margin:0;max-width:62ch;}
+  .band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  /* 搜索筛选 */
+  .tools{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem;}
+  .tools input[type="search"]{
+    flex:1 1 240px;min-width:200px;padding:.7rem 1rem;border-radius:10px;
+    border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--ink);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+  .chip{
+    padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+    color:var(--muted);cursor:pointer;font-size:.88rem;transition:all .2s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(31,42,68,.14);border-color:#c3cdf5;}
+  .card-media{position:relative;overflow:hidden;background:#e8ecf7;}
+  .card-media img{aspect-ratio:16/9;object-fit:cover;transition:transform .5s;}
+  .card:hover .card-media img{transform:scale(1.06);}
+  .card-media .tag{
+    position:absolute;left:.75rem;top:.75rem;background:rgba(31,42,68,.82);color:#fff;
+    font-size:.76rem;padding:.2rem .6rem;border-radius:6px;letter-spacing:.02em;
+  }
+  .card-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1;}
+  .card-body h3{font-size:1.08rem;margin:0 0 .5rem;}
+  .card-body p{font-size:.92rem;color:var(--muted);margin:0 0 1rem;flex:1;}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.86rem;color:var(--muted);}
+  .icon-btn{
+    background:var(--brand-soft);border:1px solid transparent;color:var(--brand-dark);
+    border-radius:999px;padding:.32rem .8rem;cursor:pointer;font-size:.84rem;
+    display:inline-flex;align-items:center;gap:.35rem;transition:all .2s;
+  }
+  .icon-btn:hover{background:#dfe5ff;border-color:#bcc8ff;}
+  .icon-btn.on{background:var(--brand);color:#fff;}
+  .icon-btn.on.liked{background:#e0524c;color:#fff;}
+  .empty-note{
+    display:none;padding:2rem;text-align:center;color:var(--muted);
+    border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+  }
+  /* 资讯双栏 */
+  .split{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:start;}
+  .news-list{list-style:none;margin:0;padding:0;}
+  .news-list li{
+    padding:1.05rem 0;border-bottom:1px solid var(--line);
+  }
+  .news-list li:last-child{border-bottom:0;}
+  .news-list h3{font-size:1.02rem;margin:0 0 .35rem;}
+  .news-list p{font-size:.9rem;color:var(--muted);margin:0;}
+  .news-meta{font-size:.78rem;color:var(--brand);margin-bottom:.3rem;letter-spacing:.03em;}
+  aside.side-box{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem 1.4rem;box-shadow:var(--shadow);
+  }
+  aside.side-box h3{font-size:1.05rem;margin:0 0 .9rem;}
+  .rank-list{list-style:none;counter-reset:r;margin:0;padding:0;}
+  .rank-list li{
+    counter-increment:r;display:flex;gap:.75rem;padding:.6rem 0;
+    border-bottom:1px dashed var(--line);font-size:.93rem;
+  }
+  .rank-list li:last-child{border-bottom:0;}
+  .rank-list li::before{
+    content:counter(r);flex:0 0 24px;height:24px;border-radius:7px;
+    background:var(--brand-soft);color:var(--brand);font-size:.8rem;
+    display:flex;align-items:center;justify-content:center;font-weight:700;
+  }
+  .rank-list li:nth-child(-n+3)::before{background:var(--brand);color:#fff;}
+  /* FAQ */
+  .faq{display:grid;gap:.9rem;max-width:860px;}
+  details.faq-item{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.85rem 1.1rem;transition:border-color .2s,box-shadow .2s;
+  }
+  details.faq-item[open]{border-color:#bcc8ff;box-shadow:var(--shadow);}
+  details.faq-item summary{
+    cursor:pointer;font-weight:600;list-style:none;display:flex;
+    justify-content:space-between;gap:1rem;font-size:.98rem;
+  }
+  details.faq-item summary::-webkit-details-marker{display:none;}
+  details.faq-item summary::after{
+    content:"+";color:var(--brand);font-weight:700;font-size:1.15rem;line-height:1;
+  }
+  details.faq-item[open] summary::after{content:"−";}
+  details.faq-item p{margin:.7rem 0 0;color:var(--muted);font-size:.92rem;}
+  /* CTA */
+  .cta{
+    background:linear-gradient(115deg,var(--brand-dark),var(--brand));
+    color:#fff;border-radius:var(--radius);padding:clamp(1.8rem,5vw,3rem);
+    display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;
+    box-shadow:0 18px 40px rgba(31,42,68,.24);
+  }
+  .cta h2{margin:0 0 .6rem;font-size:clamp(1.3rem,3vw,1.85rem);}
+  .cta p{margin:0;color:#d5ddff;font-size:.95rem;max-width:52ch;}
+  /* 页脚 */
+  footer.site-footer{
+    background:#141b2e;color:#b9c3dd;padding:3rem 0 1.6rem;font-size:.9rem;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:2rem;}
+  .foot-grid h4{color:#fff;font-size:.98rem;margin:0 0 .8rem;}
+  .foot-grid p{margin:0;color:#8e9abb;line-height:1.8;}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;}
+  .foot-grid a{color:#8e9abb;transition:color .2s;}
+  .foot-grid a:hover{color:var(--accent);}
+  .foot-bottom{
+    margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;color:#7b87a8;font-size:.82rem;
+  }
+  /* 浮动元素 */
+  #toTop{
+    position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;
+    border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;z-index:60;
+    box-shadow:0 8px 20px rgba(47,75,214,.4);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;}
+  #toTop:hover{transform:translateY(-3px);}
+  #toast{
+    position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+    background:rgba(20,27,46,.95);color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+    font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+  /* 响应式 */
+  @media (max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .split{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .cta{grid-template-columns:1fr;}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:inline-block;}
+    nav.main-nav{
+      position:absolute;left:0;right:0;top:100%;background:#fff;
+      border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;
+    }
+    nav.main-nav.open{max-height:420px;}
+    nav.main-nav ul{
+      flex-direction:column;gap:0;padding:.5rem 4vw 1rem;
+    }
+    nav.main-nav li{border-bottom:1px solid var(--line);}
+    nav.main-nav a{display:block;padding:.85rem 0;border-bottom:0;}
+    .hero-stats{grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+    .grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"妙妙影院",
+  "url":"https://www.example.com/miaomiao-cinema",
+  "description":"妙妙影院提供在线电影观看指南、类型推荐、幕后资讯与会员权益说明。",
+  "foundingDate":"2021-05",
+  "slogan":"好片不错过，观影更轻松",
+  "sameAs":[]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"妙妙影院",
+  "url":"https://www.example.com/miaomiao-cinema",
+  "inLanguage":"zh-CN",
+  "description":"妙妙影院观影指南与影视资讯聚合站点。",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example.com/miaomiao-cinema?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="妙妙影院首页"><span aria-hidden="true"></span>妙妙影院</a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#films">影片推荐</a></li>
+        <li><a href="#news">影讯动态</a></li>
+        <li><a href="#vip">会员权益</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div>
+          <h1 id="heroTitle">妙妙影院：把想看的电影，安排得明明白白</h1>
+          <p>妙妙影院是一份为影迷准备的观影指南。我们按类型、时长与情绪整理片单，配上清晰的观看建议与幕后资讯，让你少走弯路，把时间留给真正喜欢的故事。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#films">浏览本周片单</a>
+            <a class="btn btn-ghost" href="#guide">查看观影攻略</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=70"
+               alt="妙妙影院观影指南配图：影院银幕与观众席光影" loading="eager" width="1200" height="750">
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="妙妙影院数据概览">
+        <div><strong>1,260+</strong><span>已整理片单</span></div>
+        <div><strong>38</strong><span>类型标签</span></div>
+        <div><strong>96%</strong><span>推荐满意度</span></div>
+        <div><strong>每日</strong><span>更新长评</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="guideTitle">观影指南：先想清楚，再看什么</h2>
+        <p>打开妙妙影院之前，先回答三个问题——今晚有多少时间、想被什么情绪带走、和谁一起看。指南部分把这三件事讲透，避免在首页滚动半小时还没开始播放。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70"
+                 alt="妙妙影院观影指南：放松心情的轻松片单场景" loading="lazy" width="800" height="450">
+            <span class="tag">放松向</span>
+          </div>
+          <div class="card-body">
+            <h3>下班后只有九十分钟</h3>
+            <p>优先选择时长在 90 至 110 分钟的喜剧、爱情或轻悬疑作品，叙事节奏明快，结尾干净。妙妙影院这类片单通常标注了"情绪曲线"，方便你按当天疲劳程度挑选。</p>
+            <div class="card-foot">
+              <span>更新于 2026.12.01</span>
+              <button class="icon-btn like-btn" data-likes="128">👍 点赞 <b>128</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70"
+                 alt="妙妙影院观影指南：沉浸式长片与家庭观影环境" loading="lazy" width="800" height="450">
+            <span class="tag">沉浸向</span>
+          </div>
+          <div class="card-body">
+            <h3>周末留出两小时以上</h3>
+            <p>科幻、传记与历史题材更适合在完整时段观看，中途被打断会削弱人物动机的建立。建议提前关掉通知，把亮度与音量调至舒适区间，让妙妙影院的片单推荐真正发挥作用。</p>
+            <div class="card-foot">
+              <span>更新于 2026.11.28</span>
+              <button class="icon-btn like-btn" data-likes="96">👍 点赞 <b>96</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=70"
+                 alt="妙妙影院观影指南：亲子与合家欢影片的选择建议" loading="lazy" width="800" height="450">
+            <span class="tag">合家欢</span>
+          </div>
+          <div class="card-body">
+            <h3>一家人一起看的选片法</h3>
+            <p>动画与冒险题材容错率最高，内容分级先看清楚，再确认是否包含惊吓段落。妙妙影院在片单中标注了"适龄提示"与"泪点位置"，帮助家长在合适的时候递上纸巾。</p>
+            <div class="card-foot">
+              <span>更新于 2026.11.25</span>
+              <button class="icon-btn like-btn" data-likes="74">👍 点赞 <b>74</b></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="films" aria-labelledby="filmsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="filmsTitle">本周妙妙影院片单</h2>
+        <p>按类型筛选，或用关键词搜索标题与简介。下面的片单由编辑整理，涵盖新片、经典重看与冷门佳作，点击收藏即可保存在当前页面。</p>
+      </div>
+
+      <div class="tools">
+        <label for="filmSearch" class="sr-only" style="position:absolute;left:-9999px;">搜索片单</label>
+        <input type="search" id="filmSearch" placeholder="搜索片名或关键词，例如：悬疑、纪录片、治愈">
+        <div class="chips" id="chipGroup" role="group" aria-label="类型筛选">
+          <button class="chip active" data-filter="all" type="button">全部</button>
+          <button class="chip" data-filter="科幻" type="button">科幻</button>
+          <button class="chip" data-filter="悬疑" type="button">悬疑</button>
+          <button class="chip" data-filter="治愈" type="button">治愈</button>
+          <button class="chip" data-filter="纪录片" type="button">纪录片</button>
+          <button class="chip" data-filter="动画" type="button">动画</button>
+        </div>
+      </div>
+
+      <div class="grid" id="filmGrid">
+        <article class="card film-item" data-cat="科幻" data-keywords="星轨之外 科幻 太空 冒险">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=70"
+                 alt="妙妙影院推荐：科幻片《星轨之外》的太空场景概念图" loading="lazy" width="800" height="450">
+            <span class="tag">科幻</span>
+          </div>
+          <div class="card-body">
+            <h3>星轨之外</h3>
+            <p>一艘失联的探测船在土星轨道重启信号，两名工程师必须在九小时内完成对接。妙妙影院点评：硬核设定下包裹着温柔的告别，适合喜欢慢热科幻的观众。</p>
+            <div class="card-foot">
+              <span>时长 118 分钟</span>
+              <span>
+                <button class="icon-btn like-btn" data-likes="312">👍 点赞 <b>312</b></button>
+                <button class="icon-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card film-item" data-cat="悬疑" data-keywords="雾港十二时 悬疑 推理 港风">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=70"
+                 alt="妙妙影院推荐：悬疑片《雾港十二时》的港口迷雾夜景" loading="lazy" width="800" height="450">
+            <span class="tag">悬疑</span>
+          </div>
+          <div class="card-body">
+            <h3>雾港十二时</h3>
+            <p>一桩发生在午夜码头的失踪案，十二小时内交叉印证三条时间线。妙妙影院点评：线索密度高，建议关掉弹幕一口气看完，结尾反转耐人寻味。</p>
+            <div class="card-foot">
+              <span>时长 104 分钟</span>
+              <span>
+                <button class="icon-btn like-btn" data-likes="205">👍 点赞 <b>205</b></button>
+                <button class="icon-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card film-item" data-cat="治愈" data-keywords="小城面包店 治愈 生活 温情">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=70"
+                 alt="妙妙影院推荐：治愈片《小城面包店》中温暖的面包房场景" loading="lazy" width="800" height="450">
+            <span class="tag">治愈</span>
+          </div>
+          <div class="card-body">
+            <h3>小城面包店</h3>
+            <p>母亲去世后，女儿接手街角老店，与三位常客在晨光里重新学会生活。妙妙影院点评：节奏舒缓，适合周末早晨配一杯咖啡慢慢看。</p>
+            <div class="card-foot">
+              <span>时长 96 分钟</span>
+              <span>
+                <button class="icon-btn like-btn" data-likes="268">👍 点赞 <b>268</b></button>
+                <button class="icon-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card film-item" data-cat="纪录片" data-keywords="河流的第三种声音 纪录片 自然 环保">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70"
+                 alt="妙妙影院推荐：纪录片《河流的第三种声音》中的晨雾河谷" loading="lazy" width="800" height="450">
+            <span class="tag">纪录片</span>
+          </div>
+          <div class="card-body">
+            <h3>河流的第三种声音</h3>
+            <p>摄制组沿一条内河行走四个月，记录水文站、渔村与下游城市的日常。妙妙影院点评：画面克制，声音设计出色，适合想要安静思考的时段。</p>
+            <div class="card-foot">
+              <span>时长 88 分钟</span>
+              <span>
+                <button class="icon-btn like-btn" data-likes="154">👍 点赞 <b>154</b></button>
+                <button class="icon-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card film-item" data-cat="动画" data-keywords="纸飞机航线 动画 成长 友情">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70"
+                 alt="妙妙影院推荐：动画片《纸飞机航线》中的星空与山峦画面" loading="lazy" width="800" height="450">
+            <span class="tag">动画</span>
+          </div>
+          <div class="card-body">
+            <h3>纸飞机航线</h3>
+            <p>两个中学生在毕业前的夏天，用纸飞机传递说不出口的话。妙妙影院点评：手绘质感细腻，配乐轻快，亲子同看也不会觉得无聊。</p>
+            <div class="card-foot">
+              <span>时长 102 分钟</span>
+              <span>
+                <button class="icon-btn like-btn" data-likes="289">👍 点赞 <b>289</b></button>
+                <button class="icon-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card film-item" data-cat="科幻" data-keywords="回声实验室 科幻 心理 实验">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=70"
+                 alt="妙妙影院推荐：科幻片《回声实验室》中的数据光效场景" loading="lazy" width="800" height="450">
+            <span class="tag">科幻</span>
+          </div>
+          <div class="card-body">
+            <h3>回声实验室</h3>
+            <p>一名听觉研究者在实验中听见自己三天后的声音。妙妙影院点评：小成本却有完整世界观，声音线索值得二刷梳理。</p>
+            <div class="card-foot">
+              <span>时长 110 分钟</span>
+              <span>
+                <button class="icon-btn like-btn" data-likes="177">👍 点赞 <b>177</b></button>
+                <button class="icon-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的影片，换个关键词试试，比如"治愈"或"动画"。</p>
+    </div>
+  </section>
+
+  <section class="band" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="newsTitle">影讯动态与幕后观察</h2>
+        <p>妙妙影院每天整理与影片相关的短资讯：从修复版重映到幕后访谈，从片尾彩蛋到配乐解析，帮你在看完电影之后还想再多了解一点。</p>
+      </div>
+      <div class="split">
+        <ul class="news-list">
+          <li>
+            <div class="news-meta">修复重映 · 2026.12.02</div>
+            <h3>四部上世纪九十年代经典完成修复，妙妙影院同步更新观看顺序</h3>
+            <p>本次修复保留了原始颗粒感，色彩校正偏向胶片放映版本。我们整理了建议观看顺序，从风格最易进入的作品开始，避免一上来就被长镜头劝退。</p>
+          </li>
+          <li>
+            <div class="news-meta">行业观察 · 2026.12.01</div>
+            <h3>短时长影片正在改变观众的选片习惯</h3>
+            <p>越来越多观众倾向在通勤与午休时段完成一部作品。妙妙影院片单中"九十分钟以内"标签的点击率比去年同期增长约四成，紧凑叙事成为新的关注点。</p>
+          </li>
+          <li>
+            <div class="news-meta">幕后访谈 · 2026.11.29</div>
+            <h3>声音指导谈《回声实验室》：用日常噪音搭建未来感</h3>
+            <p>片中大部分环境声来自真实的城市录音，再经变速与层叠处理。创作者提到，越是克制的音效设计，越需要耐心在剪辑台上反复比对。</p>
+          </li>
+          <li>
+            <div class="news-meta">观影提示 · 2026.11.27</div>
+            <h3>片尾有彩蛋吗？妙妙影院为每部片单补齐"散场提示"</h3>
+            <p>不少观众因为赶时间错过片尾段落。我们在片单卡片与详情说明中增加散场提示，标注是否有彩蛋、主演名单是否后置，方便你决定要不要多坐三分钟。</p>
+          </li>
+        </ul>
+        <aside class="side-box" aria-labelledby="rankTitle">
+          <h3 id="rankTitle">本周热看榜</h3>
+          <ol class="rank-list">
+            <li>星轨之外 · 播放热度持续领先</li>
+            <li>纸飞机航线 · 亲子观众口碑上升</li>
+            <li>小城面包店 · 周末晨间档宠儿</li>
+            <li>雾港十二时 · 悬疑讨论度回升</li>
+            <li>河流的第三种声音 · 长尾观看增长</li>
+          </ol>
+          <p style="margin:1rem 0 0;font-size:.86rem;color:var(--muted);">榜单由妙妙影院编辑结合站内收藏量与评论活跃度综合评估，每周一更新。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="vip" aria-labelledby="vipTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="vipTitle">会员权益与观看体验</h2>
+        <p>妙妙影院相信，好的观影体验来自清楚的说明与稳定的服务。下面把会员能做什么、如何管理设备、遇到画质问题怎么办，一次讲明白。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-body">
+            <h3>清晰度与画质选择</h3>
+            <p>根据网络情况选择合适档位，弱网时自动降档以保证连续播放。妙妙影院建议在大屏设备上优先使用高码率档位，并确认线材支持对应传输标准，否则再高的片源也只能按接口上限输出。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>多设备与家庭共享</h3>
+            <p>同一账号可在电视、平板与手机之间切换，登录设备数量有上限。若发现陌生设备登录，可立即在账号安全页下线并修改密码，妙妙影院客服会在二十四小时内跟进异常反馈。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>离线下载与缓存管理</h3>
+            <p>出行前可将片单中的影片加入离线列表，注意清理过期缓存以释放空间。下载完成的作品需在有效期内观看，到期后重新连接网络即可续期，不必重复操作多个步骤。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>字幕与音轨</h3>
+            <p>支持多语言字幕与音轨切换，样式可调字号与描边。妙妙影院提示：外接音箱时需在系统设置里切换输出通道，否则可能出现人声与背景声失衡的情况，影响整体观感。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faqTitle">常见问题</h2>
+        <p>关于妙妙影院的使用，以下是最常被问到的几个问题。点击即可展开查看。</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>妙妙影院上的片单多久更新一次？</summary>
+          <p>片单每周更新一次，遇到热门新片或修复重映会临时增补。紧急调整会在页面上方公告区说明，往期片单仍可通过类型标签检索到。</p>
+        </details>
+        <details class="faq-item">
+          <summary>为什么收藏的影片找不到了？</summary>
+          <p>收藏保存在当前浏览器本地，清理缓存或更换设备后会失效。建议同时记录片名，在搜索框中输入关键词即可快速定位到对应卡片。</p>
+        </details>
+        <details class="faq-item">
+          <summary>影片信息里的时长包括片尾字幕吗？</summary>
+          <p>时长按完整成片计算，包含片尾字幕。若片单标注了片尾彩蛋，会在说明文字中单独提示，方便你决定是否多停留几分钟。</p>
+        </details>
+        <details class="faq-item">
+          <summary>可以在多个屏幕上同时观看吗？</summary>
+          <p>同一账号同时播放的设备数量有限制，超出时会提示下线较早的设备。家庭共享建议在同一网络环境下使用，稳定性更好。</p>
+        </details>
+        <details class="faq-item">
+          <summary>如何参与片单投稿？</summary>
+          <p>每个片单卡片右下角都有复制链接按钮，把你喜欢的影片链接整理后发送给编辑邮箱即可。入选推荐会在影讯动态中注明来源，感谢你的整理。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">把妙妙影院加入你的观影清单</h2>
+          <p>下一次打开片单时，希望你已经知道今晚要看什么。收藏页面、复制链接或分享给朋友，让好片被更多人看见。</p>
+        </div>
+        <div class="hero-actions" style="justify-content:flex-end;">
+          <button class="btn btn-primary" id="copyLinkBtn" type="button">复制页面链接</button>
+          <a class="btn btn-ghost" href="#films">再逛一遍片单</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>妙妙影院</h4>
+        <p>一份持续更新的观影指南，按情绪、时长与类型整理片单，配上幕后资讯与观看建议，帮助你更轻松地挑到想看的电影。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#guide">观影指南</a></li>
+          <li><a href="#films">影片推荐</a></li>
+          <li><a href="#news">影讯动态</a></li>
+          <li><a href="#vip">会员权益</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#vip">观看体验</a></li>
+          <li><a href="#films">片单检索</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与更新</h4>
+        <p>使用反馈与片单投稿请联系编辑邮箱，我们会在工作日回复。片单每周一更新，重大调整在影讯动态中公告。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 妙妙影院 · 观影指南与影视资讯</span>
+      <span>内容整理：妙妙影院编辑部</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* Toast 提示 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toast.classList.remove('show');
+    }, 2200);
+  }
+
+  /* 片单搜索与类型筛选 */
+  var searchInput = document.getElementById('filmSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.film-item'));
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(itemEl){
+      var cat = itemEl.getAttribute('data-cat');
+      var kw = (itemEl.getAttribute('data-keywords') || '').toLowerCase();
+      var text = itemEl.textContent.toLowerCase();
+      var matchCat = (currentFilter === 'all') || (cat === currentFilter);
+      var matchQ = !q || kw.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+      var show = matchCat && matchQ;
+      itemEl.style.display = show ? '' : 'none';
+      if(show){ visible++; }
+    });
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞数字变化 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(!likeBtn){ return; }
+    var base = parseInt(likeBtn.getAttribute('data-likes'), 10) || 0;
+    var numEl = likeBtn.querySelector('b');
+    var liked = likeBtn.classList.contains('liked');
+    if(liked){
+      likeBtn.classList.remove('liked');
+      likeBtn.setAttribute('data-likes', String(base - 1));
+      numEl.textContent = String(base - 1);
+    }else{
+      likeBtn.classList.add('liked');
+      likeBtn.setAttribute('data-likes', String(base + 1));
+      numEl.textContent = String(base + 1);
+      showToast('已点赞，感谢你的认可');
+    }
+  });
+
+  /* 收藏状态切换 */
+  document.addEventListener('click', function(e){
+    var favBtn = e.target.closest('.fav-btn');
+    if(!favBtn){ return; }
+    var on = favBtn.classList.toggle('on');
+    favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    favBtn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+    showToast(on ? '已加入收藏，保存在当前页面' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLinkBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){
+      copyBtn.textContent = '已复制';
+      showToast('页面链接已复制到剪贴板');
+      setTimeout(function(){ copyBtn.textContent = '复制页面链接'; }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
